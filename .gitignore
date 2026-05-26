@@ -1,0 +1,5 @@
+.adit/
+.claude/
+.codex/
+node_modules/
+test-results/

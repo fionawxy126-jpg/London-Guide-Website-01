@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>London Guide</title>
+    <link rel="stylesheet" href="/home.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.min.js"
+        }
+      }
+    </script>
+    <script type="module" src="/city-scene.js"></script>
+  </head>
+  <body>
+    <main class="hero-shell">
+      <section class="hero-scene" aria-label="伦敦3D城市微缩景观">
+        <div class="paper-texture" aria-hidden="true"></div>
+        <canvas id="city-canvas" aria-label="可交互的伦敦3D城市景观"></canvas>
+        <div class="scene-vignette" aria-hidden="true"></div>
+
+        <header class="hero-copy">
+          <p class="kicker">Curated London Routes</p>
+          <h1>London Guide</h1>
+          <p class="lede">真实到访数据驱动的沉浸式伦敦旅行规划。</p>
+        </header>
+
+        <nav class="hero-actions" aria-label="页面入口">
+          <a href="/admin.html">Admin</a>
+          <span>3D Preview</span>
+        </nav>
+
+        <div class="scene-status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="scene-status-text">自动旋转中</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

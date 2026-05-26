@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>London Guide Admin</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">London Guide Admin</p>
+          <h1>地点数据管理</h1>
+        </div>
+        <div class="trust-badge">✓ 真实到访数据</div>
+      </header>
+
+      <section class="workspace" aria-label="管理员地点管理">
+        <form id="place-form" class="place-form" novalidate>
+          <div class="section-heading">
+            <h2>新增地点</h2>
+            <p id="form-requirements">选择类别后会显示该类地点的必填项。</p>
+          </div>
+
+          <div id="form-alert" class="alert" role="alert" hidden></div>
+
+          <label class="field">
+            <span>地点类别</span>
+            <select name="category" required>
+              <option value="">请选择</option>
+              <option value="attraction">景点</option>
+              <option value="restaurant">餐厅</option>
+              <option value="hotel">酒店</option>
+              <option value="park">公园</option>
+            </select>
+            <small data-error-for="category"></small>
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>名称</span>
+              <input name="name" type="text" autocomplete="off" placeholder="例如 London Eye" required />
+              <small data-error-for="name"></small>
+            </label>
+
+            <label class="field">
+              <span>详细地址</span>
+              <input name="address" type="text" autocomplete="street-address" placeholder="地点完整地址" required />
+              <small data-error-for="address"></small>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>评分</span>
+              <input name="rating" type="number" min="1" max="5" step="0.1" placeholder="1-5" />
+              <small data-error-for="rating"></small>
+            </label>
+
+            <label class="field">
+              <span>价格区间</span>
+              <select name="priceRange">
+                <option value="">不适用或稍后补充</option>
+                <option value="free">免费</option>
+                <option value="£">£</option>
+                <option value="££">££</option>
+                <option value="£££">£££</option>
+                <option value="££££">££££</option>
+              </select>
+              <small data-error-for="priceRange"></small>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>开放时间</span>
+            <input name="openingHours" type="text" placeholder="例如 10:00-18:00 / 周一闭馆" />
+            <small data-error-for="openingHours"></small>
+          </label>
+
+          <label class="field">
+            <span>类别标签</span>
+            <input name="tags" type="text" placeholder="用英文逗号分隔，例如 riverside, classic, family" />
+            <small data-error-for="tags"></small>
+          </label>
+
+          <label class="field">
+            <span>文字描述</span>
+            <textarea name="description" rows="4" placeholder="只填写管理员真实体验和事实信息"></textarea>
+            <small data-error-for="description"></small>
+          </label>
+
+          <label class="field">
+            <span>个人笔记</span>
+            <textarea name="personalNote" rows="3" placeholder="路线规划时展示的个人提示，可选"></textarea>
+            <small data-error-for="personalNote"></small>
+          </label>
+
+          <div class="form-actions">
+            <button type="reset" class="secondary-button">清空</button>
+            <button type="submit" class="primary-button">保存地点</button>
+          </div>
+        </form>
+
+        <section class="place-list-panel" aria-labelledby="place-list-title">
+          <div class="list-toolbar">
+            <div>
+              <h2 id="place-list-title">已录入地点</h2>
+              <p id="place-count">正在加载地点数据...</p>
+            </div>
+            <label class="filter-field">
+              <span>类别筛选</span>
+              <select id="category-filter">
+                <option value="all">全部</option>
+                <option value="attraction">景点</option>
+                <option value="restaurant">餐厅</option>
+                <option value="hotel">酒店</option>
+                <option value="park">公园</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="place-list" class="place-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
